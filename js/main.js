@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // --- TYPEWRITER STRINGS SCHEDULER ---
-    const words = ["Full Stack Software Architect", "Progressive Web App Engineer", "UI/UX Problem Solver"];
+    const words = ["Full Stack Developer", "DevOps Intern", "Backend Engineer", "Cloud Enthusiast"];
     let wordIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
