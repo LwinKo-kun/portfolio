@@ -1,220 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Full Stack Developer & DevOps Intern</title>
+    <meta name="description"
+        content="Portfolio of Lwin Ko Ko Aung — Computer Science student, full-stack developer (PHP, Node.js, React, MySQL), and aspiring DevOps and cloud engineer.">
+    <meta property="og:title" content="Lwin Ko Ko Aung | Full-Stack Developer & Aspiring Cloud Engineer">
+    <meta property="og:description"
+        content="Explore projects, technical skills, learning milestones, and contact links.">
+    <meta property="og:type" content="website">
+    <title>Portfolio | Lwin Ko Ko Aung — Full-Stack Developer & DevOps</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
     <header>
-
-            <button class="theme-toggle" id="theme-btn" aria-label="Toggle Mode">☀️</button>
-            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle navigation">
-                <span></span><span></span><span></span>
-            </button>
-            <nav id="nav-menu">
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#experience">Experience</a>
-                <a href="#contact">Contact</a>
-            </nav>
+        <button class="theme-toggle" id="theme-btn" aria-label="Toggle Mode">☀️</button>
+        <button class="menu-toggle" id="mobile-menu" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="nav-menu">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
 
     <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 
-    <section class="hero">
-        <canvas id="hero-canvas"></canvas>
-        <div class="hero-text">
-            <h1>Hello, I'm Lwin Ko Ko Aung</h1>
-            <h3 id="typing-text" class="typing-cursor"></h3>
+    <main>
+        <section class="hero">
+            <canvas id="hero-canvas"></canvas>
+            <div class="hero-text">
+                <h1>Hello, I'm Lwin Ko Ko Aung</h1>
+                <h3 id="typing-text" class="typing-cursor"></h3>
+                <p>
+                    Aspiring Cloud Engineer | Full-Stack Developer
+                    <br>
+                    I am a Computer Science student at the University of Computer Studies, Monywa. Currently learning to
+                    build and deploy scalable applications while completing the IBM Full Stack Developer Professional
+                    Certificate.
+                </p>
+                <div class="hero-btns">
+                    <a href="assets/Lwin_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn">Download CV</a>
+                    <a href="#projects" class="btn btn-secondary">View Projects</a>
+                </div>
+            </div>
+            <div class="profile-container">
+                <img src="assets/lwin.jpg" alt="Lwin Ko Ko Aung profile portrait" class="profile" decoding="async">
+            </div>
+        </section>
+
+        <section id="about" class="reveal">
+            <h2>About Me</h2>
             <p>
-                Aspiring Cloud Engineer | Full-Stack Developer
-                <br>
-                I am a Computer Science student at the University of Computer Studies, Monywa. Currently learning to build and deploy scalable applications while completing the IBM Full Stack Developer Professional Certificate.
+                I'm a passionate Computer Science student at the University of Computer Studies, Monywa, with hands-on
+                experience in building full-stack applications.
+                My journey includes the IBM Full Stack Developer Professional Certificate and continuous learning in
+                DevOps practices.
+                <br><br>
+                I specialize in backend development and have a strong foundation in PHP, Laravel, Node.js, MySQL, and
+                modern
+                cloud technologies. Currently exploring Docker, Kubernetes, and Cloud Platforms to build scalable,
+                production-ready applications.
             </p>
-            <div class="hero-btns">
-                <a href="assets/Lwin_CV.pdf" target="_blank" class="btn">Download CV</a>
-                <a href="#projects" class="btn btn-secondary">View Projects</a>
+        </section>
+
+        <section id="skills" class="reveal">
+            <h2>Technical Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill"><i class="devicon-html5-plain"></i><span>HTML5</span></div>
+                <div class="skill"><i class="devicon-css3-plain"></i><span>CSS3</span></div>
+                <div class="skill"><i class="devicon-javascript-plain"></i><span>JavaScript</span></div>
+                <div class="skill"><i class="devicon-php-plain"></i><span>PHP</span></div>
+                <div class="skill"><i class="devicon-laravel-original"></i><span>Laravel</span></div>
+                <div class="skill"><i class="devicon-mysql-original"></i><span>MySQL</span></div>
+                <div class="skill"><i class="devicon-nodejs-plain"></i><span>Node.js</span></div>
+                <div class="skill"><i class="devicon-react-original"></i><span>React</span></div>
+                <div class="skill"><i class="devicon-git-plain"></i><span>Git</span></div>
+                <div class="skill"><i class="devicon-linux-plain"></i><span>Linux</span></div>
+                <div class="skill"><i class="devicon-docker-plain"></i><span>Docker</span></div>
+                <div class="skill"><i class="devicon-kubernetes-plain"></i><span>Kubernetes</span></div>
+                <div class="skill"><i class="devicon-csharp-plain"></i><span>C#</span></div>
+                <div class="skill"><i class="devicon-postgresql-plain"></i><span>SQL</span></div>
             </div>
-        </div>
-        <div class="profile-container">
-            <img src="assets/lwin.jpg" alt="Leon Kenny Profile Portrait" class="profile">
-        </div>
-    </section>
+        </section>
 
-    <section id="about" class="reveal">
-        <h2>About Me</h2>
-        <p>
-            I'm a passionate Computer Science student at the University of Computer Studies, Monywa, with hands-on experience in building full-stack applications.
-            My journey includes the IBM Full Stack Developer Professional Certificate and continuous learning in DevOps practices.
-            <br><br>
-            I specialize in backend development and have a strong foundation in PHP, Node.js, MySQL, and modern cloud technologies. Currently exploring Docker, Kubernetes, and Google Cloud Platform to build scalable, production-ready applications.
-        </p>
-    </section>
+        <section id="projects" class="reveal">
+            <h2>Featured Applications</h2>
 
-    <section id="skills" class="reveal">
-        <h2>Technical Expertise</h2>
-        <div class="skills-grid">
-            <div class="skill"><i class="devicon-html5-plain"></i><span>HTML5</span></div>
-            <div class="skill"><i class="devicon-css3-plain"></i><span>CSS3</span></div>
-            <div class="skill"><i class="devicon-javascript-plain"></i><span>JavaScript</span></div>
-            <div class="skill"><i class="devicon-php-plain"></i><span>PHP</span></div>
-            <div class="skill"><i class="devicon-laravel-original"></i><span>Laravel</span></div>
-            <div class="skill"><i class="devicon-mysql-original"></i><span>MySQL</span></div>
-            <div class="skill"><i class="devicon-nodejs-plain"></i><span>Node.js</span></div>
-            <div class="skill"><i class="devicon-react-original"></i><span>React</span></div>
-            <div class="skill"><i class="devicon-git-plain"></i><span>Git</span></div>
-            <div class="skill"><i class="devicon-linux-plain"></i><span>Linux</span></div>
-            <div class="skill"><i class="devicon-docker-plain"></i><span>Docker</span></div>
-            <div class="skill"><i class="devicon-kubernetes-plain"></i><span>Kubernetes</span></div>
-            <div class="skill"><i class="devicon-csharp-plain"></i><span>C#</span></div>
-            <div class="skill"><i class="devicon-postgresql-plain"></i><span>SQL</span></div>
-        </div>
-    </section>
+            <!-- Row 1: Two Projects -->
+            <div class="cards">
 
-<section id="projects" class="reveal">
-    <h2>Featured Applications</h2>
-    <div class="cards">
-        
-        <!-- Student Management System -->
-        <div class="card">
-            <h3>Student Management System</h3>
-            <p>A web-based school administration platform built on a custom PHP MVC architecture. It features secure user authentication, role-based controls, and organized routing to manage student records, courses, and localized data streams efficiently.</p>
-            <div class="project-footer">
-                <div class="project-techs">
-                    <i class="devicon-html5-plain" title="HTML5"></i>
-                    <i class="devicon-css3-plain" title="CSS3"></i>
-                    <i class="devicon-javascript-plain" title="JavaScript"></i>
-                    <i class="devicon-php-plain" title="PHP"></i>
-                    <i class="devicon-mysql-plain" title="MySQL"></i>
+                <!-- TrustRoute -->
+                <div class="card">
+                    <h3>TrustRoute</h3>
+                    <p>A full-stack escrow-based e-commerce marketplace built with Laravel, React, and PostgreSQL.
+                        Features two-phase commit escrow wallets, real-time messaging, dispute resolution workflows, and
+                        role-based dashboards for customers, shopkeepers, and administrators.</p>
+                    <div class="project-footer">
+                        <div class="project-techs">
+                            <i class="devicon-laravel-original" title="Laravel"></i>
+                            <i class="devicon-react-original" title="React"></i>
+                            <i class="devicon-postgresql-plain" title="PostgreSQL"></i>
+                            <i class="devicon-javascript-plain" title="JavaScript"></i>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/LwinKo-kun/TrustRoute" target="_blank" rel="noopener noreferrer"
+                                aria-label="View TrustRoute source code on GitHub">💻 Code</a>
+                        </div>
+                    </div>
                 </div>
-                <div class="project-links">
-                    <a href="https://github.com/LwinKo-kun/SMS-MVC" target="_blank" aria-label="View Source Code">💻 Code</a>
+
+                <!-- BurmaLab Web -->
+                <div class="card">
+                    <h3>BurmaLab Web</h3>
+                    <p>An interactive 2D physics simulation web platform tailored for Myanmar Grades 10–12 mechanics.
+                        Built with PHP, MySQL, Tailwind CSS, and Matter.js to help students visualize forces, motion,
+                        and collisions directly in the browser.</p>
+                    <div class="project-footer">
+                        <div class="project-techs">
+                            <i class="devicon-php-plain" title="PHP"></i>
+                            <i class="devicon-mysql-plain" title="MySQL"></i>
+                            <i class="devicon-tailwindcss-original" title="Tailwind CSS"></i>
+                            <i class="devicon-javascript-plain" title="JavaScript"></i>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://lwinko-kun.github.io/BurmaLab_Web/" target="_blank"
+                                rel="noopener noreferrer" aria-label="Open BurmaLab Web live demo">🚀 Demo</a>
+                            <a href="https://github.com/LwinKo-kun/BurmaLab_Web" target="_blank"
+                                rel="noopener noreferrer" aria-label="View BurmaLab Web source code on GitHub">💻
+                                Code</a>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-
-        <!-- Pharmacy Management System -->
-        <div class="card">
-            <h3>Pharmacy Management System</h3>
-            <p>A full-stack point-of-sale and administrative suite designed for pharmacies. It integrates a responsive frontend with a reliable PHP backend to manage drug inventories, track transactions, generate purchase reports, and maintain real-time database integrity.</p>
-            <div class="project-footer">
-                <div class="project-techs">
-                    <i class="devicon-html5-plain" title="HTML5"></i>
-                    <i class="devicon-css3-plain" title="CSS3"></i>
-                    <i class="devicon-javascript-plain" title="JavaScript"></i>
-                    <i class="devicon-php-plain" title="PHP"></i>
-                    <i class="devicon-mysql-plain" title="MySQL"></i>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/LwinKo-kun/pharmancy_management" target="_blank" aria-label="View Source Code">💻 Code</a>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-    <section class="reveal">
-        <h2>Metrics & Performance</h2>
-        <div class="stats">
-            <div class="stat"><h1>2+</h1><p>Engineered Apps</p></div>
-            <div class="stat"><h1>3+</h1><p>Years of Deep Learning</p></div>
-            <div class="stat"><h1>12+</h1><p>Core Technologies Mastery</p></div>
-            <div class="stat"><h1>100+</h1><p>Verified Git Commits</p></div>
-        </div>
-    </section>
-
-    <section id="experience" class="reveal">
-        <h2>Learning Path</h2>
-        <div class="timeline">
-            <h3>DevOps & Full Stack Development</h3>
-            <p class="timeline-date">2025 - Present</p>
-            <p>Currently learning DevOps practices including containerization (Docker), orchestration (Kubernetes), and CI/CD pipeline implementation. Building full-stack applications with a focus on backend development and system architecture.</p>
-        </div>
-        <div class="timeline">
-            <h3>IBM Full Stack Developer Professional Certificate</h3>
-            <p class="timeline-date">2026 - Present</p>
-            <p>Completed comprehensive training in full-stack development covering React, Node.js, PHP, MySQL, and cloud deployment.</p>
-        </div>
-    </section>
-
-    <section class="reveal">
-        <h2>Academic Foundation</h2>
-        <div class="education-block">
-            <h3>Bachelor of Computer Science</h3>
-            <p class="institution">University of Computer Studies, Monywa</p>
-            <p class="timeline-date">2022 - Present</p>
-        </div>
-    </section>
-
-    <section id="contact" class="reveal">
-    <h2>Connect With Me</h2>
-    <div class="contact-container">
-        <div class="contact-info">
-            <p class="contact-lead">Currently looking for internship opportunities in DevOps and Full-Stack Development. Let's connect and build something great together!</p>
-            
-            <div class="contact-links-grid">
-                
-                <a href="mailto:lwin.ko.5664@gmail.com" class="contact-card animated-link" style="--order: 1;">
-                    <div class="icon-wrapper">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                            <polyline points="22,6 12,13 2,6"></polyline>
-                        </svg>
-                    </div>
-                    <div class="link-meta">
-                        <span>Email</span>
-                        <strong>lwinkokoaung5664@gmail.com</strong>
-                    </div>
-                </a>
-
-                <a href="https://github.com/LwinKo-kun" target="_blank" class="contact-card animated-link" style="--order: 2;">
-                    <div class="icon-wrapper">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
-                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                        </svg>
-                    </div>
-                    <div class="link-meta">
-                        <span>GitHub</span>
-                        <strong>github.com/LwinKo-Kun</strong>
-                    </div>
-                </a>
-
-                <a href="https://www.linkedin.com/in/lwin-ko-ko-aung-3566573a7" target="_blank" class="contact-card animated-link" style="--order: 3;">
-                    <div class="icon-wrapper">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
-                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                            <rect x="2" y="9" width="4" height="12"></rect>
-                            <circle cx="4" cy="4" r="2"></circle>
-                        </svg>
-                    </div>
-                    <div class="link-meta">
-                        <span>LinkedIn</span>
-                        <strong>linkedin.com/in/lwin-ko-ko-aung-3566573a7</strong>
-                    </div>
-                </a>
-                
-                <a href="https://www.facebook.com/lwinko5664" target="_blank" class="contact-card animated-link" style="--order: 4;">
-                    <div class="icon-wrapper">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
-                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                        </svg>
-                    </div>
-                    <div class="link-meta">
-                        <span>Facebook</span>
-                        <strong>facebook.com/lwinko5664</strong>
-                    </div>
-                </a>
 
             </div>
-        </div>
-    </div>
-</section>
+
+            <!-- Row 2: Two Projects -->
+            <div class="cards" style="margin-top: 25px;">
+
+                <!-- Student Management System -->
+                <div class="card">
+                    <h3>Student Management System</h3>
+                    <p>A full-stack school administration platform built with a React frontend and a plain PHP MVC
+                        backend. Features secure user authentication, role-based access controls, and structured
+                        routing to manage student records, courses, and localized data streams.</p>
+                    <div class="project-footer">
+                        <div class="project-techs">
+                            <i class="devicon-react-original" title="React"></i>
+                            <i class="devicon-javascript-plain" title="JavaScript"></i>
+                            <i class="devicon-php-plain" title="PHP"></i>
+                            <i class="devicon-mysql-plain" title="MySQL"></i>
+                            <i class="devicon-html5-plain" title="HTML5"></i>
+                            <i class="devicon-css3-plain" title="CSS3"></i>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/LwinKo-kun/SMS-MVC" target="_blank" rel="noopener noreferrer"
+                                aria-label="View Student Management System source code on GitHub">💻 Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pharmacy Management System -->
+                <div class="card">
+                    <h3>Pharmacy Management System</h3>
+                    <p>A full-stack point-of-sale and administrative suite designed for pharmacies. It integrates a
+                        responsive frontend with a reliable PHP backend to manage drug inventories, track transactions,
+                        generate purchase reports, and maintain real-time database integrity.</p>
+                    <div class="project-footer">
+                        <div class="project-techs">
+                            <i class="devicon-html5-plain" title="HTML5"></i>
+                            <i class="devicon-css3-plain" title="CSS3"></i>
+                            <i class="devicon-javascript-plain" title="JavaScript"></i>
+                            <i class="devicon-php-plain" title="PHP"></i>
+                            <i class="devicon-mysql-plain" title="MySQL"></i>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/LwinKo-kun/pharmancy_management" target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="View Pharmacy Management System source code on GitHub">💻 Code</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="reveal">
+            <h2>Metrics & Performance</h2>
+            <div class="stats">
+                <div class="stat">
+                    <h1>4+</h1>
+                    <p>Engineered Apps</p>
+                </div>
+                <div class="stat">
+                    <h1>3+</h1>
+                    <p>Years of Deep Learning</p>
+                </div>
+                <div class="stat">
+                    <h1>14+</h1>
+                    <p>Core Technologies Mastery</p>
+                </div>
+                <div class="stat">
+                    <h1>100+</h1>
+                    <p>Verified Git Commits</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="reveal">
+            <h2>Learning Path</h2>
+            <div class="timeline">
+                <h3>DevOps & Full Stack Development</h3>
+                <p class="timeline-date">2025 - Present</p>
+                <p>Currently learning DevOps practices including containerization (Docker), orchestration (Kubernetes),
+                    and CI/CD pipeline implementation. Building full-stack applications with a focus on backend
+                    development and system architecture.</p>
+            </div>
+            <div class="timeline">
+                <h3>IBM Full Stack Developer Professional Certificate</h3>
+                <p class="timeline-date">2026 - Present</p>
+                <p>Completed comprehensive training in full-stack development covering React, Node.js, MySQL, and
+                    cloud deployment.</p>
+            </div>
+        </section>
+
+        <section class="reveal">
+            <h2>Academic Foundation</h2>
+            <div class="education-block">
+                <h3>Bachelor of Computer Science</h3>
+                <p class="institution">University of Computer Studies, Monywa</p>
+                <p class="timeline-date">2022 - Present</p>
+            </div>
+        </section>
+
+        <section id="contact" class="reveal">
+            <h2>Connect With Me</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <p class="contact-lead">Currently looking for internship opportunities in DevOps and Full-Stack
+                        Development. Let's connect and build something great together!</p>
+
+                    <div class="contact-links-grid">
+
+                        <a href="mailto:lwinkokoaung5664@gmail.com" class="contact-card animated-link"
+                            style="--order: 1;">
+                            <div class="icon-wrapper">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                    </path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="link-meta">
+                                <span>Email</span>
+                                <strong>lwinkokoaung5664@gmail.com</strong>
+                            </div>
+                        </a>
+
+                        <a href="https://github.com/LwinKo-kun" target="_blank" rel="noopener noreferrer"
+                            class="contact-card animated-link" style="--order: 2;">
+                            <div class="icon-wrapper">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
+                                    <path
+                                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="link-meta">
+                                <span>GitHub</span>
+                                <strong>github.com/LwinKo-Kun</strong>
+                            </div>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/lwin-ko-ko-aung-3566573a7" target="_blank"
+                            rel="noopener noreferrer" class="contact-card animated-link" style="--order: 3;">
+                            <div class="icon-wrapper">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                    </path>
+                                    <rect x="2" y="9" width="4" height="12"></rect>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                            </div>
+                            <div class="link-meta">
+                                <span>LinkedIn</span>
+                                <strong>linkedin.com/in/lwin-ko-ko-aung-3566573a7</strong>
+                            </div>
+                        </a>
+
+                        <a href="https://www.facebook.com/lwinko5664" target="_blank" rel="noopener noreferrer"
+                            class="contact-card animated-link" style="--order: 4;">
+                            <div class="icon-wrapper">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </div>
+                            <div class="link-meta">
+                                <span>Facebook</span>
+                                <strong>facebook.com/lwinko5664</strong>
+                            </div>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
         <p>© 2026 Lwin Ko Ko Aung | Aspiring Cloud Engineer & Full-Stack Developer</p>
@@ -223,4 +327,5 @@
 
     <script src="js/main.js"></script>
 </body>
+
 </html>
