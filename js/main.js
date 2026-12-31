@@ -1,7 +1,11 @@
 /* ============================================================
-   Lwin Ko Ko Aung — Modern Portfolio Interactivity
-   Authentic data sourced strictly from portfolio.zip
-   (index.html & assets/Lwin_CV.pdf)
+   Lwin Ko Ko Aung — Clean Minimal Portfolio (v4.5 Clean)
+   - Refined portrait border & floating badges
+   - Clickable project cards opening a detail modal with
+     all resource links & a multi-screenshot carousel
+   - Direct contact links (mailto + one-click Copy Email)
+   - Subtle dotted constellation canvas & 18 SVG brand logos
+   All content sourced strictly from portfolio.zip & Lwin_CV.pdf
    ============================================================ */
 
 (function () {
@@ -9,25 +13,117 @@
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    /* Official Devicon icon classes (https://devicon.dev/)
+       Loaded via jsDelivr CDN, matching the original portfolio.zip setup. */
+    const TECH_LOGOS = {
+        'HTML5': 'devicon-html5-plain colored',
+        'CSS3': 'devicon-css3-plain colored',
+        'JavaScript': 'devicon-javascript-plain colored',
+        'React': 'devicon-react-original colored',
+        'Tailwind CSS': 'devicon-tailwindcss-original colored',
+        'PHP': 'devicon-php-plain colored',
+        'Laravel': 'devicon-laravel-original colored',
+        'Node.js': 'devicon-nodejs-plain colored',
+        'MySQL': 'devicon-mysql-original colored',
+        'PostgreSQL': 'devicon-postgresql-plain colored',
+        'SQL': 'devicon-azuresqldatabase-plain colored',
+        'Python': 'devicon-python-plain colored',
+        'Java': 'devicon-java-plain colored',
+        'C#': 'devicon-csharp-plain colored',
+        'Git': 'devicon-git-plain colored',
+        'Linux': 'devicon-linux-plain',
+        'Docker': 'devicon-docker-plain colored',
+        'Kubernetes': 'devicon-kubernetes-plain colored'
+    };
+
+    const TECH_FALLBACK_ABBR = {
+        'HTML5': 'H5', 'CSS3': 'C3', 'JavaScript': 'JS', 'React': 'Re',
+        'Tailwind CSS': 'TW', 'PHP': 'PHP', 'Laravel': 'Lv', 'Node.js': 'Nd',
+        'MySQL': 'My', 'PostgreSQL': 'PG', 'SQL': 'SQL', 'Python': 'Py',
+        'Java': 'Jv', 'C#': 'C#', 'Git': 'Git', 'Linux': 'Lx',
+        'Docker': 'Dk', 'Kubernetes': 'K8s'
+    };
+
+    let deviconAvailable = true;
+
+    function getTechIcon(name, isSkillCard = false) {
+        const cls = TECH_LOGOS[name];
+        if (!cls) return '';
+        if (deviconAvailable) {
+            return `<i class="${cls}" aria-hidden="true"></i>`;
+        }
+        if (isSkillCard) {
+            const abbr = TECH_FALLBACK_ABBR[name] || name.slice(0, 2).toUpperCase();
+            return `<span class="skill-logo-fallback" aria-hidden="true">${escapeHtml(abbr)}</span>`;
+        }
+        return '';
+    }
+
+    /* Helper: generates clean inline SVG placeholder slides for the modal gallery.
+       To use real screenshots, save images in assets/screenshots/ and replace any
+       slide object with:
+       { src: 'assets/screenshots/trustroute-1.png', alt: 'TrustRoute overview', caption: 'Real screenshot caption' }
+    */
+    function makeSlide(title, subtitle, codeLine, accentHex) {
+        const safe = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+            <defs>
+                <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0b1117"/>
+                    <stop offset="100%" stop-color="#111d26"/>
+                </linearGradient>
+                <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1.2" fill="${accentHex}" opacity="0.22"/>
+                </pattern>
+            </defs>
+            <rect width="800" height="500" fill="url(#bg)"/>
+            <rect width="800" height="500" fill="url(#dots)"/>
+            <rect x="44" y="42" width="712" height="416" rx="16" fill="#0f1720" stroke="rgba(148,163,184,0.2)" stroke-width="1.5"/>
+            <rect x="44" y="42" width="712" height="44" rx="16" fill="#15202b"/>
+            <rect x="44" y="70" width="712" height="16" fill="#15202b"/>
+            <circle cx="72" cy="64" r="5" fill="#475569"/>
+            <circle cx="90" cy="64" r="5" fill="#475569"/>
+            <circle cx="108" cy="64" r="5" fill="${accentHex}"/>
+            <text x="132" y="69" fill="#94a3b8" font-family="monospace" font-size="13">${safe(codeLine)}</text>
+            <rect x="80" y="128" width="160" height="8" rx="4" fill="${accentHex}" opacity="0.85"/>
+            <text x="80" y="182" fill="#f1f5f9" font-family="sans-serif" font-size="34" font-weight="700">${safe(title)}</text>
+            <text x="80" y="220" fill="#94a3b8" font-family="sans-serif" font-size="18">${safe(subtitle)}</text>
+            <rect x="80" y="268" width="198" height="122" rx="12" fill="#16212c" stroke="rgba(148,163,184,0.16)"/>
+            <rect x="301" y="268" width="198" height="122" rx="12" fill="#16212c" stroke="rgba(148,163,184,0.16)"/>
+            <rect x="522" y="268" width="198" height="122" rx="12" fill="#16212c" stroke="rgba(148,163,184,0.16)"/>
+            <rect x="102" y="294" width="90" height="10" rx="5" fill="${accentHex}" opacity="0.7"/>
+            <rect x="102" y="318" width="150" height="8" rx="4" fill="#334155"/>
+            <rect x="102" y="336" width="126" height="8" rx="4" fill="#273445"/>
+            <rect x="323" y="294" width="76" height="10" rx="5" fill="#38bdf8" opacity="0.7"/>
+            <rect x="323" y="318" width="152" height="8" rx="4" fill="#334155"/>
+            <rect x="323" y="336" width="118" height="8" rx="4" fill="#273445"/>
+            <rect x="544" y="294" width="104" height="10" rx="5" fill="${accentHex}" opacity="0.55"/>
+            <rect x="544" y="318" width="146" height="8" rx="4" fill="#334155"/>
+            <rect x="544" y="336" width="132" height="8" rx="4" fill="#273445"/>
+            <text x="80" y="432" fill="#64748b" font-family="monospace" font-size="12">Preview slide — replace with assets/screenshots/&lt;file&gt;.png</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
     const SKILLS = [
-        { name: 'HTML5', abbr: 'H5', category: 'frontend', label: 'Frontend' },
-        { name: 'CSS3', abbr: 'C3', category: 'frontend', label: 'Frontend' },
-        { name: 'JavaScript', abbr: 'JS', category: 'languages', label: 'Language' },
-        { name: 'React', abbr: 'Re', category: 'frontend', label: 'Frontend' },
-        { name: 'Tailwind CSS', abbr: 'TW', category: 'frontend', label: 'Frontend' },
-        { name: 'PHP', abbr: 'PHP', category: 'backend', label: 'Backend' },
-        { name: 'Laravel', abbr: 'Lv', category: 'backend', label: 'Backend' },
-        { name: 'Node.js', abbr: 'Nd', category: 'backend', label: 'Backend' },
-        { name: 'MySQL', abbr: 'My', category: 'backend', label: 'Database' },
-        { name: 'PostgreSQL', abbr: 'PG', category: 'backend', label: 'Database' },
-        { name: 'SQL', abbr: 'SQL', category: 'backend', label: 'Database' },
-        { name: 'Python', abbr: 'Py', category: 'languages', label: 'Language' },
-        { name: 'Java', abbr: 'Jv', category: 'languages', label: 'Language' },
-        { name: 'C#', abbr: 'C#', category: 'languages', label: 'Language' },
-        { name: 'Git', abbr: 'Git', category: 'devops', label: 'DevOps & Tools' },
-        { name: 'Linux', abbr: 'Lx', category: 'devops', label: 'DevOps & Tools' },
-        { name: 'Docker', abbr: 'Dk', category: 'devops', label: 'DevOps & Tools' },
-        { name: 'Kubernetes', abbr: 'K8s', category: 'devops', label: 'DevOps & Tools' }
+        { name: 'HTML5', category: 'frontend', label: 'Frontend' },
+        { name: 'CSS3', category: 'frontend', label: 'Frontend' },
+        { name: 'JavaScript', category: 'languages', label: 'Language' },
+        { name: 'React', category: 'frontend', label: 'Frontend' },
+        { name: 'Tailwind CSS', category: 'frontend', label: 'Frontend' },
+        { name: 'PHP', category: 'backend', label: 'Backend' },
+        { name: 'Laravel', category: 'backend', label: 'Backend' },
+        { name: 'Node.js', category: 'backend', label: 'Backend' },
+        { name: 'MySQL', category: 'backend', label: 'Database' },
+        { name: 'PostgreSQL', category: 'backend', label: 'Database' },
+        { name: 'SQL', category: 'backend', label: 'Database' },
+        { name: 'Python', category: 'languages', label: 'Language' },
+        { name: 'Java', category: 'languages', label: 'Language' },
+        { name: 'C#', category: 'languages', label: 'Language' },
+        { name: 'Git', category: 'devops', label: 'DevOps & Tools' },
+        { name: 'Linux', category: 'devops', label: 'DevOps & Tools' },
+        { name: 'Docker', category: 'devops', label: 'DevOps & Tools' },
+        { name: 'Kubernetes', category: 'devops', label: 'DevOps & Tools' }
     ];
 
     const PROJECTS = [
@@ -36,78 +132,133 @@
             title: 'TrustRoute',
             category: 'marketplace',
             categoryLabel: 'Escrow Marketplace',
-            previewClass: 'preview-trustroute',
-            snippet: 'escrow.commit(orderId, wallet)',
-            summary: 'A full-stack multi-vendor escrow-based e-commerce marketplace built with Laravel, React, Axios, and PostgreSQL supporting customer, shopkeeper, and admin workflows.',
+            summary: 'Full-stack multi-vendor escrow-based e-commerce marketplace built with Laravel, React, Axios, and PostgreSQL for customer, shopkeeper, and admin workflows.',
             highlights: [
                 'Two-phase commit escrow wallets protecting buyer and seller transactions.',
-                'Role-based dashboards tailored for customers, shopkeepers, and administrators.',
-                'Real-time messaging and structured dispute resolution / mediation workflows.'
+                'Role-based dashboards for customers, shopkeepers, and administrators.',
+                'Real-time messaging and structured dispute mediation workflows.'
             ],
             tech: ['Laravel', 'React', 'PostgreSQL', 'Axios', 'JavaScript'],
             codeUrl: 'https://github.com/LwinKo-kun/TrustRoute',
             demoUrl: null,
-            icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path>'
+            /* Replace with real screenshots placed in assets/screenshots/:
+               { src: 'assets/screenshots/trustroute-1.png', alt: 'TrustRoute marketplace home', caption: 'Multi-vendor marketplace storefront' } */
+            screenshots: [
+                {
+                    src: makeSlide('Escrow Wallet Flow', 'Two-phase commit protection for buyers & sellers', 'trustroute / escrow.commit()', '#10b981'),
+                    alt: 'TrustRoute escrow wallet workflow preview',
+                    caption: 'Two-phase commit escrow wallet workflow'
+                },
+                {
+                    src: makeSlide('Role-Based Dashboards', 'Dedicated views for Customer, Shopkeeper & Admin', 'trustroute / dashboards', '#10b981'),
+                    alt: 'TrustRoute role-based dashboards preview',
+                    caption: 'Role-based dashboards across three user types'
+                },
+                {
+                    src: makeSlide('Messaging & Disputes', 'Real-time chat with structured mediation workflows', 'trustroute / disputes', '#10b981'),
+                    alt: 'TrustRoute messaging and dispute resolution preview',
+                    caption: 'Real-time messaging and dispute mediation'
+                }
+            ]
         },
         {
             id: 'burmalab',
             title: 'BurmaLab Web',
             category: 'simulation',
             categoryLabel: 'Interactive Physics',
-            previewClass: 'preview-burmalab',
-            snippet: 'matter.engine.update(canvas, dt)',
-            summary: 'An interactive 2D physics simulation web platform tailored for Myanmar Grades 10–12 mechanics. Built with PHP, MariaDB/MySQL, Tailwind CSS, HTML5 Canvas, and Matter.js to visualize forces, motion, and collisions.',
+            summary: 'Interactive 2D physics simulation platform for Myanmar Grades 10–12 mechanics using PHP, MariaDB/MySQL, Tailwind CSS, HTML5 Canvas, and Matter.js.',
             highlights: [
-                'Browser-based interactive 2D mechanics simulations powered by HTML5 Canvas and Matter.js.',
+                'Browser-based 2D mechanics simulations powered by HTML5 Canvas and Matter.js.',
                 'Containerized deployment with Docker and OAuth-only authentication.',
-                'Includes a companion React Native / Expo Android build alongside the web platform.'
+                'Companion React Native / Expo Android build alongside the web platform.'
             ],
             tech: ['PHP', 'MySQL', 'Tailwind CSS', 'Matter.js', 'HTML5 Canvas', 'Docker'],
             codeUrl: 'https://github.com/LwinKo-kun/BurmaLab_Web',
             demoUrl: 'https://lwinko-kun.github.io/BurmaLab_Web/',
-            icon: '<circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"></path>'
+            screenshots: [
+                {
+                    src: makeSlide('2D Mechanics Canvas', 'Interactive Grades 10–12 forces & motion labs', 'burmalab / matter.engine', '#10b981'),
+                    alt: 'BurmaLab Web 2D physics canvas preview',
+                    caption: 'Interactive 2D physics simulations powered by Matter.js'
+                },
+                {
+                    src: makeSlide('Docker & OAuth', 'Containerized PHP & MySQL deployment stack', 'burmalab / Dockerfile', '#10b981'),
+                    alt: 'BurmaLab Web Docker and OAuth preview',
+                    caption: 'Containerized deployment with Docker and OAuth sign-in'
+                },
+                {
+                    src: makeSlide('Web & Android Build', 'Companion React Native / Expo mobile experience', 'burmalab / mobile-app', '#10b981'),
+                    alt: 'BurmaLab Web companion mobile build preview',
+                    caption: 'Web platform paired with React Native / Expo Android app'
+                }
+            ]
         },
         {
             id: 'sms-mvc',
             title: 'Student Management System (SMS-MVC)',
             category: 'management',
             categoryLabel: 'Education Platform',
-            previewClass: 'preview-sms',
-            snippet: 'GET /api/v1/enrollments',
-            summary: 'A full-stack school administration platform pairing a modular plain-PHP MVC and REST API backend with a responsive React frontend.',
+            summary: 'School administration platform pairing a modular plain-PHP MVC and REST API backend with a responsive React frontend and MySQL database.',
             highlights: [
                 'Structured MVC architecture and modular REST API endpoints in plain PHP.',
-                'Secure authentication and role-based access control for administrative workflows.',
-                'Manages students, courses, enrollments, attendance, and grades in MySQL.'
+                'Authentication and role-based access control for administrative workflows.',
+                'Manages students, courses, enrollments, attendance, and grades.'
             ],
             tech: ['React', 'JavaScript', 'PHP', 'MySQL', 'HTML5', 'CSS3'],
             codeUrl: 'https://github.com/LwinKo-kun/SMS-MVC',
             demoUrl: null,
-            icon: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path>'
+            screenshots: [
+                {
+                    src: makeSlide('MVC & REST API', 'Modular plain-PHP backend endpoints', 'sms-mvc / GET /api/students', '#10b981'),
+                    alt: 'SMS-MVC architecture preview',
+                    caption: 'Modular plain-PHP MVC architecture and REST API'
+                },
+                {
+                    src: makeSlide('Role-Based Access', 'Secure authentication & admin routing', 'sms-mvc / auth-guard', '#10b981'),
+                    alt: 'SMS-MVC authentication and access control preview',
+                    caption: 'Authentication and role-based access control'
+                },
+                {
+                    src: makeSlide('Academic Records', 'Courses, enrollments, attendance & grades', 'sms-mvc / mysql-schema', '#10b981'),
+                    alt: 'SMS-MVC student records preview',
+                    caption: 'Managing students, courses, enrollments, and grades'
+                }
+            ]
         },
         {
             id: 'pharmacy',
             title: 'Pharmacy Management System',
             category: 'management',
             categoryLabel: 'POS & Inventory',
-            previewClass: 'preview-pharmacy',
-            snippet: 'SELECT * FROM stock WHERE qty <= min',
-            summary: 'A full-stack point-of-sale and operations suite designed for pharmacies to manage drug inventories, track transactions, and generate purchase and wastage reports.',
+            summary: 'Point-of-sale and inventory operations suite for pharmacies supporting stock tracking, transactions, purchase and wastage reporting.',
             highlights: [
-                'Inventory stock tracking, transaction management, and purchase/wastage reporting.',
-                'Reliable PHP and MySQL backend focused on real-time database integrity.',
+                'Stock tracking, transaction management, and purchase/wastage reporting.',
+                'PHP and MySQL backend focused on reliable database integrity.',
                 'Dark-mode styling and bilingual English / Myanmar interface toggles.'
             ],
             tech: ['PHP', 'MySQL', 'JavaScript', 'HTML5', 'CSS3'],
             codeUrl: 'https://github.com/LwinKo-kun/pharmancy_management',
             demoUrl: null,
-            icon: '<path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z"></path><path d="m8.5 8.5 7 7"></path>'
+            screenshots: [
+                {
+                    src: makeSlide('POS & Stock Tracking', 'Real-time drug inventory and transaction logs', 'pharmacy / inventory', '#10b981'),
+                    alt: 'Pharmacy Management System inventory preview',
+                    caption: 'Stock tracking and point-of-sale transactions'
+                },
+                {
+                    src: makeSlide('Reports & Wastage', 'Purchase summaries and stock wastage tracking', 'pharmacy / reports', '#10b981'),
+                    alt: 'Pharmacy Management System reporting preview',
+                    caption: 'Purchase and wastage reporting workflows'
+                },
+                {
+                    src: makeSlide('EN / MY & Dark Mode', 'Bilingual English / Myanmar interface toggle', 'pharmacy / i18n-theme', '#10b981'),
+                    alt: 'Pharmacy Management System bilingual dark mode preview',
+                    caption: 'Dark-mode styling with English / Myanmar toggle'
+                }
+            ]
         }
     ];
 
-    /* --------------------------------------------------------
-       DOM Helpers
-       -------------------------------------------------------- */
     const $ = (sel, ctx = document) => ctx.querySelector(sel);
     const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
@@ -137,46 +288,52 @@
             .replace(/'/g, '&#39;');
     }
 
-    /* --------------------------------------------------------
-       Theme Toggle (safe localStorage)
-       -------------------------------------------------------- */
-    function getSavedTheme() {
-        try {
-            return localStorage.getItem('portfolio_theme');
-        } catch {
-            return null;
-        }
+    /* Theme Toggle */
+    function readPref(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function writePref(key, val) {
+        try { localStorage.setItem(key, val); } catch { /* ignore */ }
     }
 
-    function saveTheme(theme) {
-        try {
-            localStorage.setItem('portfolio_theme', theme);
-        } catch {
-            /* ignore storage restrictions */
-        }
+    const systemThemeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+
+    function getSystemTheme() {
+        return systemThemeQuery && systemThemeQuery.matches ? 'light' : 'dark';
     }
 
-    function applyTheme(theme) {
+    function applyTheme(theme, persist = false) {
         const next = theme === 'light' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
         if (themeBtn) {
             themeBtn.setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
         }
+        if (persist) writePref('portfolio_theme', next);
     }
 
-    const savedTheme = getSavedTheme();
-    applyTheme(savedTheme || 'dark');
+    const savedTheme = readPref('portfolio_theme');
+    applyTheme(savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : getSystemTheme(), false);
+
+    if (systemThemeQuery) {
+        const onSystemChange = () => {
+            const currentSaved = readPref('portfolio_theme');
+            if (currentSaved !== 'dark' && currentSaved !== 'light') {
+                applyTheme(getSystemTheme(), false);
+            }
+        };
+        if (typeof systemThemeQuery.addEventListener === 'function') {
+            systemThemeQuery.addEventListener('change', onSystemChange);
+        } else if (typeof systemThemeQuery.addListener === 'function') {
+            systemThemeQuery.addListener(onSystemChange);
+        }
+    }
 
     themeBtn?.addEventListener('click', () => {
         const current = document.documentElement.getAttribute('data-theme');
-        const next = current === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-        saveTheme(next);
+        applyTheme(current === 'dark' ? 'light' : 'dark', true);
     });
 
-    /* --------------------------------------------------------
-       Mobile Drawer (accessible)
-       -------------------------------------------------------- */
+    /* Mobile Drawer */
     const menuToggle = $('#menuToggle');
     const mobileDrawer = $('#mobileDrawer');
     const drawerBackdrop = $('#drawerBackdrop');
@@ -189,23 +346,16 @@
         drawerBackdrop.hidden = !open;
         menuToggle.setAttribute('aria-expanded', String(open));
         document.body.style.overflow = open ? 'hidden' : '';
-        if (open) {
-            drawerClose?.focus();
-        } else {
-            menuToggle.focus();
-        }
+        if (open) drawerClose?.focus();
+        else menuToggle.focus();
     }
 
     menuToggle?.addEventListener('click', () => setDrawerOpen(true));
     drawerClose?.addEventListener('click', () => setDrawerOpen(false));
     drawerBackdrop?.addEventListener('click', () => setDrawerOpen(false));
-    $$('.drawer-link').forEach((link) => {
-        link.addEventListener('click', () => setDrawerOpen(false));
-    });
+    $$('.drawer-link').forEach((link) => link.addEventListener('click', () => setDrawerOpen(false)));
 
-    /* --------------------------------------------------------
-       Scroll Progress, Sticky Header, Active Nav & Back-to-Top
-       -------------------------------------------------------- */
+    /* Scroll Progress, Active Nav & Back-to-Top */
     const navLinks = $$('.nav-desktop .nav-link');
     const sections = navLinks
         .map((link) => document.getElementById(link.getAttribute('href').slice(1)))
@@ -215,7 +365,7 @@
         const y = window.scrollY || window.pageYOffset;
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 
-        if (header) header.classList.toggle('scrolled', y > 24);
+        if (header) header.classList.toggle('scrolled', y > 20);
         if (backToTop) backToTop.classList.toggle('show', y > 360);
         if (scrollProgress) scrollProgress.style.width = Math.min(100, (y / maxScroll) * 100) + '%';
 
@@ -239,49 +389,7 @@
         window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
 
-    /* --------------------------------------------------------
-       Typewriter Effect (respects prefers-reduced-motion)
-       -------------------------------------------------------- */
-    const typingEl = $('#typingText');
-    const roles = [
-        'Full-Stack Development',
-        'DevOps Engineering',
-        'Backend Architecture',
-        'Cloud Platforms'
-    ];
-
-    if (typingEl && !prefersReducedMotion) {
-        let wordIdx = 0;
-        let charIdx = roles[0].length;
-        let deleting = true;
-
-        const tick = () => {
-            const current = roles[wordIdx];
-            if (deleting) {
-                charIdx -= 1;
-                typingEl.textContent = current.slice(0, charIdx);
-            } else {
-                charIdx += 1;
-                typingEl.textContent = current.slice(0, charIdx);
-            }
-
-            let delay = deleting ? 42 : 78;
-            if (!deleting && charIdx === current.length) {
-                deleting = true;
-                delay = 1900;
-            } else if (deleting && charIdx === 0) {
-                deleting = false;
-                wordIdx = (wordIdx + 1) % roles.length;
-                delay = 360;
-            }
-            window.setTimeout(tick, delay);
-        };
-        window.setTimeout(tick, 1800);
-    }
-
-    /* --------------------------------------------------------
-       Render & Filter Skills
-       -------------------------------------------------------- */
+    /* Skills Rendering & Filtering */
     const skillsGrid = $('#skillsGrid');
     function renderSkills(filter = 'all') {
         if (!skillsGrid) return;
@@ -290,9 +398,11 @@
             .map(
                 (s) => `
                 <div class="skill-card">
-                    <span class="skill-icon" aria-hidden="true">${escapeHtml(s.abbr)}</span>
-                    <span class="skill-name">${escapeHtml(s.name)}</span>
-                    <span class="skill-cat">${escapeHtml(s.label)}</span>
+                    <span class="skill-logo">${getTechIcon(s.name, true)}</span>
+                    <span class="skill-meta">
+                        <span class="skill-name">${escapeHtml(s.name)}</span>
+                        <span class="skill-cat">${escapeHtml(s.label)}</span>
+                    </span>
                 </div>`
             )
             .join('');
@@ -312,13 +422,44 @@
 
     renderSkills('all');
 
-    /* --------------------------------------------------------
-       Render & Filter Projects + Accessible Detail Modal
-       -------------------------------------------------------- */
+    /* Detect if official Devicon webfont loaded; fall back gracefully if offline */
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+            const loaded = Array.from(document.fonts).some(
+                (f) => f.family && f.family.toLowerCase().includes('devicon') && f.status === 'loaded'
+            );
+            if (!loaded) {
+                deviconAvailable = false;
+                const activeSkillBtn = $('.filter-pill.active[data-skill-filter]');
+                renderSkills(activeSkillBtn ? activeSkillBtn.getAttribute('data-skill-filter') : 'all');
+                const activeProjBtn = $('.filter-pill.active[data-project-filter]');
+                renderProjects(activeProjBtn ? activeProjBtn.getAttribute('data-project-filter') : 'all');
+            }
+        });
+    }
+
+    /* Projects Rendering (Clean Clickable Cards — No Code URL or Details Button) */
     const projectsGrid = $('#projectsGrid');
     const modal = $('#projectModal');
     const modalClose = $('#modalClose');
-    let lastFocusedBtn = null;
+    const modalGallery = $('#modalGallery');
+    const galleryStage = $('#galleryStage');
+    const galleryImage = $('#galleryImage');
+    const galleryPrev = $('#galleryPrev');
+    const galleryNext = $('#galleryNext');
+    const galleryCounter = $('#galleryCounter');
+    const galleryCaption = $('#galleryCaption');
+    const galleryThumbs = $('#galleryThumbs');
+
+    let lastFocusedCard = null;
+    let activeScreenshots = [];
+    let activeSlideIdx = 0;
+
+    function renderTechChip(name) {
+        const icon = TECH_LOGOS[name] ? getTechIcon(name, false) : '';
+        const cls = icon ? 'tech-chip' : 'tech-chip tech-chip-plain';
+        return `<span class="${cls}">${icon}${escapeHtml(name)}</span>`;
+    }
 
     function renderProjects(filter = 'all') {
         if (!projectsGrid) return;
@@ -326,81 +467,124 @@
         projectsGrid.innerHTML = list
             .map(
                 (p) => `
-                <article class="project-card">
-                    <div class="project-preview ${escapeHtml(p.previewClass)}" aria-hidden="true">
-                        <div class="preview-grid-lines"></div>
-                        <div class="preview-top">
-                            <span class="preview-badge">${escapeHtml(p.categoryLabel)}</span>
-                            ${p.demoUrl ? '<span class="preview-badge preview-badge-live">Live Demo</span>' : ''}
-                        </div>
-                        <div class="preview-motif">
-                            <span class="preview-code">${escapeHtml(p.snippet)}</span>
-                            <span class="preview-glyph">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round">${p.icon}</svg>
-                            </span>
-                        </div>
+                <article class="project-card" role="button" tabindex="0"
+                    data-project-id="${escapeHtml(p.id)}"
+                    aria-label="Open details for ${escapeHtml(p.title)}">
+                    <div class="project-top">
+                        <span class="project-category">${escapeHtml(p.categoryLabel)}</span>
+                        <span class="project-open-cue" aria-hidden="true">↗</span>
                     </div>
-                    <div class="project-body">
-                        <h3 class="project-title">${escapeHtml(p.title)}</h3>
-                        <p class="project-desc">${escapeHtml(p.summary)}</p>
-                        <div class="chip-row">
-                            ${p.tech.slice(0, 5).map((t) => `<span class="tech-chip">${escapeHtml(t)}</span>`).join('')}
-                        </div>
-                        <div class="project-footer">
-                            <div class="project-links">
-                                ${p.demoUrl
-                                    ? `<a href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener noreferrer" class="link-action" aria-label="Open ${escapeHtml(p.title)} live demo">
-                                        Live Demo
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
-                                       </a>`
-                                    : ''}
-                                <a href="${escapeHtml(p.codeUrl)}" target="_blank" rel="noopener noreferrer" class="link-action" aria-label="View ${escapeHtml(p.title)} source code on GitHub">
-                                    Code
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>
-                                </a>
-                            </div>
-                            <button type="button" class="details-btn" data-project-id="${escapeHtml(p.id)}">Details</button>
-                        </div>
+                    <h3 class="project-title">${escapeHtml(p.title)}</h3>
+                    <p class="project-desc">${escapeHtml(p.summary)}</p>
+                    <div class="chip-row">
+                        ${p.tech.slice(0, 5).map(renderTechChip).join('')}
                     </div>
                 </article>`
             )
             .join('');
 
-        $$('.details-btn', projectsGrid).forEach((btn) => {
-            btn.addEventListener('click', () => openProjectModal(btn.getAttribute('data-project-id'), btn));
+        $$('.project-card', projectsGrid).forEach((card) => {
+            const open = () => openProjectModal(card.getAttribute('data-project-id'), card);
+            card.addEventListener('click', open);
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    open();
+                }
+            });
         });
     }
+
+    function renderGallerySlide(index) {
+        const total = activeScreenshots.length;
+        if (!total || !galleryImage) return;
+        activeSlideIdx = ((index % total) + total) % total;
+        const item = activeScreenshots[activeSlideIdx];
+
+        galleryImage.src = item.src;
+        galleryImage.alt = item.alt || 'Project screenshot';
+        if (galleryCounter) galleryCounter.textContent = `${activeSlideIdx + 1} / ${total}`;
+        if (galleryCaption) galleryCaption.textContent = item.caption || '';
+
+        const multi = total > 1;
+        if (galleryPrev) galleryPrev.hidden = !multi;
+        if (galleryNext) galleryNext.hidden = !multi;
+        if (galleryThumbs) {
+            galleryThumbs.hidden = !multi;
+            $$('.gallery-thumb', galleryThumbs).forEach((btn, i) => {
+                btn.classList.toggle('active', i === activeSlideIdx);
+                btn.setAttribute('aria-current', i === activeSlideIdx ? 'true' : 'false');
+            });
+        }
+    }
+
+    function setupGallery(screenshots) {
+        activeScreenshots = Array.isArray(screenshots) ? screenshots.filter((s) => s && s.src) : [];
+        if (!modalGallery) return;
+
+        if (!activeScreenshots.length) {
+            modalGallery.hidden = true;
+            return;
+        }
+
+        modalGallery.hidden = false;
+        if (galleryThumbs) {
+            galleryThumbs.innerHTML = activeScreenshots
+                .map(
+                    (s, i) => `
+                    <button type="button" class="gallery-thumb ${i === 0 ? 'active' : ''}"
+                        data-slide-idx="${i}" aria-label="View screenshot ${i + 1}">
+                        <img src="${escapeHtml(s.src)}" alt="${escapeHtml(s.alt || `Thumbnail ${i + 1}`)}">
+                    </button>`
+                )
+                .join('');
+            $$('.gallery-thumb', galleryThumbs).forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    renderGallerySlide(parseInt(btn.getAttribute('data-slide-idx'), 10));
+                });
+            });
+        }
+        renderGallerySlide(0);
+    }
+
+    galleryPrev?.addEventListener('click', () => renderGallerySlide(activeSlideIdx - 1));
+    galleryNext?.addEventListener('click', () => renderGallerySlide(activeSlideIdx + 1));
+
+    // Touch swipe support on gallery stage
+    let touchStartX = null;
+    galleryStage?.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+        }
+    }, { passive: true });
+    galleryStage?.addEventListener('touchend', (e) => {
+        if (touchStartX === null || activeScreenshots.length < 2) return;
+        const endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : touchStartX;
+        const delta = endX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(delta) > 40) {
+            renderGallerySlide(delta < 0 ? activeSlideIdx + 1 : activeSlideIdx - 1);
+        }
+    }, { passive: true });
 
     function openProjectModal(id, triggerEl) {
         const project = PROJECTS.find((p) => p.id === id);
         if (!project || !modal) return;
-        lastFocusedBtn = triggerEl || null;
+        lastFocusedCard = triggerEl || null;
 
-        const hero = $('#modalHero');
-        if (hero) {
-            hero.className = 'modal-hero ' + project.previewClass;
-            hero.innerHTML = `<span class="preview-code">${escapeHtml(project.snippet)}</span>`;
-        }
         $('#modalCategory').textContent = project.categoryLabel;
         $('#modalTitle').textContent = project.title;
         $('#modalSummary').textContent = project.summary;
-        $('#modalHighlights').innerHTML = project.highlights
-            .map((h) => `<li>${escapeHtml(h)}</li>`)
-            .join('');
-        $('#modalStack').innerHTML = project.tech
-            .map((t) => `<span class="tech-chip">${escapeHtml(t)}</span>`)
-            .join('');
+        $('#modalHighlights').innerHTML = project.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('');
+        $('#modalStack').innerHTML = project.tech.map(renderTechChip).join('');
+
+        setupGallery(project.screenshots);
 
         const actions = [];
         if (project.demoUrl) {
-            actions.push(
-                `<a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live Demo</a>`
-            );
+            actions.push(`<a href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo ↗</a>`);
         }
-        actions.push(
-            `<a href="${escapeHtml(project.codeUrl)}" target="_blank" rel="noopener noreferrer" class="btn ${project.demoUrl ? 'btn-secondary' : 'btn-primary'}">View on GitHub</a>`
-        );
+        actions.push(`<a href="${escapeHtml(project.codeUrl)}" target="_blank" rel="noopener noreferrer" class="btn ${project.demoUrl ? 'btn-secondary' : 'btn-primary'} btn-sm">GitHub / Source Code ↗</a>`);
         $('#modalActions').innerHTML = actions.join('');
 
         modal.hidden = false;
@@ -412,7 +596,7 @@
         if (!modal || modal.hidden) return;
         modal.hidden = true;
         document.body.style.overflow = '';
-        lastFocusedBtn?.focus();
+        lastFocusedCard?.focus();
     }
 
     modalClose?.addEventListener('click', closeProjectModal);
@@ -434,25 +618,24 @@
 
     renderProjects('all');
 
-    /* Global Escape handler */
+    /* Keyboard navigation: Escape + ArrowLeft/ArrowRight in modal gallery */
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             if (modal && !modal.hidden) closeProjectModal();
-            if (mobileDrawer && mobileDrawer.classList.contains('open')) setDrawerOpen(false);
+            else if (mobileDrawer && mobileDrawer.classList.contains('open')) setDrawerOpen(false);
+        } else if (modal && !modal.hidden && activeScreenshots.length > 1) {
+            if (e.key === 'ArrowLeft') renderGallerySlide(activeSlideIdx - 1);
+            else if (e.key === 'ArrowRight') renderGallerySlide(activeSlideIdx + 1);
         }
     });
 
-    /* --------------------------------------------------------
-       Copy-to-Clipboard (with execCommand fallback)
-       -------------------------------------------------------- */
+    /* Copy Email (with fallback) */
     async function copyText(text) {
         if (navigator.clipboard && window.isSecureContext) {
             try {
                 await navigator.clipboard.writeText(text);
                 return true;
-            } catch {
-                /* fall through to fallback */
-            }
+            } catch { /* fallback */ }
         }
         try {
             const ta = document.createElement('textarea');
@@ -479,7 +662,7 @@
                 showToast('Email copied: ' + value);
                 if (btn.classList.contains('copy-btn')) {
                     const prev = btn.textContent;
-                    btn.textContent = 'Copied!';
+                    btn.textContent = 'Copied';
                     window.setTimeout(() => { btn.textContent = prev; }, 1800);
                 }
             } else {
@@ -488,179 +671,186 @@
         });
     });
 
-    /* --------------------------------------------------------
-       Accessible Contact Form (mailto composer)
-       -------------------------------------------------------- */
-    const contactForm = $('#contactForm');
-    contactForm?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = $('#senderName').value.trim();
-        const email = $('#senderEmail').value.trim();
-        const subject = $('#messageSubject').value.trim();
-        const message = $('#messageBody').value.trim();
+    /* Hero Typing Role Subtitle (reduced-motion safe) */
+    const typingEl = $('#typingText');
+    const heroRoles = [
+        'Full-Stack Developer',
+        'Aspiring Cloud Engineer',
+        'Computer Science Student',
+        'Technical Lead'
+    ];
+    if (typingEl && !prefersReducedMotion) {
+        let wordIdx = 0;
+        let charIdx = heroRoles[0].length;
+        let deleting = true;
+        const tick = () => {
+            const current = heroRoles[wordIdx];
+            charIdx += deleting ? -1 : 1;
+            typingEl.textContent = current.slice(0, charIdx);
+            let delay = deleting ? 42 : 76;
+            if (!deleting && charIdx === current.length) {
+                deleting = true;
+                delay = 1900;
+            } else if (deleting && charIdx === 0) {
+                deleting = false;
+                wordIdx = (wordIdx + 1) % heroRoles.length;
+                delay = 360;
+            }
+            window.setTimeout(tick, delay);
+        };
+        window.setTimeout(tick, 1800);
+    }
 
-        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-        $('#nameError').textContent = name ? '' : 'Please enter your name.';
-        $('#emailError').textContent = emailValid ? '' : 'Please enter a valid email address.';
-        $('#subjectError').textContent = subject ? '' : 'Please enter a subject.';
-        $('#bodyError').textContent = message.length >= 8 ? '' : 'Please write a short message (at least 8 characters).';
-
-        if (!name || !emailValid || !subject || message.length < 8) {
-            return;
-        }
-
-        const mailtoSubject = encodeURIComponent(subject);
-        const mailtoBody = encodeURIComponent(`Hi Lwin,\n\n${message}\n\nBest,\n${name} (${email})`);
-        const href = `mailto:lwinkokoaung5664@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
-
-        const tempLink = document.createElement('a');
-        tempLink.href = href;
-        tempLink.style.display = 'none';
-        document.body.appendChild(tempLink);
-        tempLink.click();
-        document.body.removeChild(tempLink);
-
-        showToast('Opening your email client to send the message...');
-        contactForm.reset();
-    });
-
-    /* --------------------------------------------------------
-       Scroll Reveal & Stat Count-Up
-       -------------------------------------------------------- */
+    /* Gentle Scroll Reveal */
     const reveals = $$('.reveal');
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
         reveals.forEach((el) => el.classList.add('visible'));
     } else {
-        const revealObserver = new IntersectionObserver(
+        const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
-                        revealObserver.unobserve(entry.target);
+                        observer.unobserve(entry.target);
                     }
                 });
             },
-            { threshold: 0.1 }
+            { threshold: 0.08 }
         );
-        reveals.forEach((el) => revealObserver.observe(el));
-
-        const statValues = $$('.stat-value[data-count]');
-        const countObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    const el = entry.target;
-                    const target = parseInt(el.getAttribute('data-count'), 10);
-                    const suffix = el.getAttribute('data-suffix') || '';
-                    if (!Number.isFinite(target)) return;
-                    const duration = 900;
-                    const start = performance.now();
-                    const step = (now) => {
-                        const progress = Math.min(1, (now - start) / duration);
-                        const eased = 1 - Math.pow(1 - progress, 3);
-                        el.textContent = Math.round(eased * target) + suffix;
-                        if (progress < 1) {
-                            requestAnimationFrame(step);
-                        } else {
-                            el.textContent = target + suffix;
-                        }
-                    };
-                    requestAnimationFrame(step);
-                    countObserver.unobserve(el);
-                });
-            },
-            { threshold: 0.4 }
-        );
-        statValues.forEach((el) => countObserver.observe(el));
+        reveals.forEach((el) => observer.observe(el));
     }
 
-    /* --------------------------------------------------------
-       Subtle Hero Node-Mesh Canvas (reduced-motion safe)
-       -------------------------------------------------------- */
-    const canvas = $('#heroCanvas');
-    if (canvas && !prefersReducedMotion) {
+    /* Subtle Dotted Constellation Background Canvas */
+    const canvas = $('#ambientCanvas');
+    if (canvas) {
         const ctx = canvas.getContext('2d');
-        let particles = [];
+        let nodes = [];
         let rafId = null;
+        let width = 0;
+        let height = 0;
+        const pointer = { x: -9999, y: -9999, active: false };
 
         function resizeCanvas() {
-            const parent = canvas.parentElement;
-            if (!parent) return;
-            canvas.width = parent.offsetWidth;
-            canvas.height = parent.offsetHeight;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
-        function initParticles() {
-            particles = [];
-            const count = Math.min(Math.max(22, Math.floor(canvas.width / 26)), 54);
+        function initNodes() {
+            nodes = [];
+            const density = Math.floor((width * height) / 22000);
+            const count = Math.min(Math.max(30, density), 64);
             for (let i = 0; i < count; i++) {
-                particles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    r: Math.random() * 1.6 + 1.4,
-                    vx: (Math.random() - 0.5) * 0.42,
-                    vy: (Math.random() - 0.5) * 0.42
+                nodes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1.1 + 1.4,
+                    vx: (Math.random() - 0.5) * 0.28,
+                    vy: (Math.random() - 0.5) * 0.28
                 });
             }
         }
 
         function drawFrame() {
             if (!ctx) return;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, width, height);
+
             const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-            const color = isLight ? '5, 150, 105' : '16, 185, 129';
+            const rgb = isLight ? '5, 150, 105' : '16, 185, 129';
+            const maxDist = width < 640 ? 110 : 145;
+            const pointerDist = 160;
 
-            for (let i = 0; i < particles.length; i++) {
-                const p = particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+            for (let i = 0; i < nodes.length; i++) {
+                const p = nodes[i];
+                if (!prefersReducedMotion) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < -8) p.x = width + 8;
+                    else if (p.x > width + 8) p.x = -8;
+                    if (p.y < -8) p.y = height + 8;
+                    else if (p.y > height + 8) p.y = -8;
+                }
 
-                ctx.fillStyle = `rgba(${color}, 0.5)`;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fill();
-
-                for (let j = i + 1; j < particles.length; j++) {
-                    const q = particles[j];
-                    const dx = p.x - q.x;
-                    const dy = p.y - q.y;
-                    const dist = Math.hypot(dx, dy);
-                    if (dist < 135) {
-                        const alpha = (1 - dist / 135) * 0.2;
-                        ctx.strokeStyle = `rgba(${color}, ${alpha.toFixed(3)})`;
-                        ctx.lineWidth = 1;
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const q = nodes[j];
+                    const dist = Math.hypot(p.x - q.x, p.y - q.y);
+                    if (dist < maxDist) {
+                        const alpha = (1 - dist / maxDist) * (isLight ? 0.14 : 0.2);
+                        ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+                        ctx.lineWidth = 0.85;
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
                         ctx.lineTo(q.x, q.y);
                         ctx.stroke();
                     }
                 }
+
+                if (pointer.active) {
+                    const pd = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+                    if (pd < pointerDist) {
+                        const alpha = (1 - pd / pointerDist) * (isLight ? 0.24 : 0.34);
+                        ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(pointer.x, pointer.y);
+                        ctx.stroke();
+                    }
+                }
+
+                const haloR = p.r * 4.2;
+                const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloR);
+                grad.addColorStop(0, `rgba(${rgb}, ${isLight ? 0.22 : 0.34})`);
+                grad.addColorStop(1, `rgba(${rgb}, 0)`);
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = `rgba(${rgb}, ${isLight ? 0.58 : 0.72})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
             }
-            rafId = requestAnimationFrame(drawFrame);
+
+            if (!prefersReducedMotion) {
+                rafId = requestAnimationFrame(drawFrame);
+            }
         }
 
         resizeCanvas();
-        initParticles();
+        initNodes();
         drawFrame();
+
+        window.addEventListener('pointermove', (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+            pointer.active = true;
+        }, { passive: true });
+        window.addEventListener('pointerleave', () => { pointer.active = false; });
 
         let resizeTimer = null;
         window.addEventListener('resize', () => {
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(() => {
                 resizeCanvas();
-                initParticles();
+                initNodes();
+                if (prefersReducedMotion) drawFrame();
             }, 150);
         });
 
         document.addEventListener('visibilitychange', () => {
+            if (prefersReducedMotion) return;
             if (document.hidden && rafId) {
                 cancelAnimationFrame(rafId);
                 rafId = null;
             } else if (!document.hidden && !rafId) {
-                drawFrame();
+                rafId = requestAnimationFrame(drawFrame);
             }
         });
     }
